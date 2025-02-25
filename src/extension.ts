@@ -90,91 +90,51 @@ export function activate(context: vscode.ExtensionContext) {
     });
 
     const PREVIEW_STYLES = `<style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
         body { 
-            font-family: 'Minecraft', 'Arial', sans-serif;
-            background-color: #2c2c2c;
+            font-family: 'Roboto', 'Arial', sans-serif;
+            background-color: #1e1e1e;
             color: white;
             padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            line-height: 1.6;
         }
         .tooltip {
-            border: 2px solid #4a4a4a;
-            background-color: rgba(16, 16, 16, 0.94);
-            padding: 12px;
-            width: 320px;
+            border: 1px solid #333;
+            background-color: rgba(21, 21, 21, 0.95);
+            padding: 16px;
+            width: 300px;
             margin: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
         }
         .title {
-            font-size: 18px;
-            margin-bottom: 10px;
-            font-weight: bold;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #fff;
         }
-        .requirements {
-            color: #ff5555;
-            margin: 10px 0;
-            font-size: 14px;
-        }
-        .requirements .class { color: #55ffff; }
-        .requirements .level { color: #ffff55; }
         .section-header {
-            color: #aaaaaa;
-            margin: 12px 0 6px 0;
-            font-size: 15px;
-            border-bottom: 1px solid #4a4a4a;
-            padding-bottom: 4px;
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0 4px;
         }
         .stat {
-            color: #ff5555;
-            margin: 4px 0 4px 12px;
-            font-size: 14px;
+            color: #ff4444;
+            margin: 2px 0;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
-        .stat.speed { color: #55ff55; }
-        .stat.crit { color: #ffff55; }
-        .stat.magic { color: #ff55ff; }
-        .stat.lifesteal { color: #ff5555; }
-        .ability {
-            color: #55ff55;
-            margin: 4px 0 4px 12px;
-            font-size: 14px;
-        }
-        .enchant {
-            color: #ff55ff;
-            margin: 4px 0 4px 12px;
-            font-size: 14px;
-        }
-        .elements { margin-top: 10px; }
-        .element {
-            color: #55ffff;
-            margin: 4px 0 4px 12px;
-            font-size: 14px;
-        }
+        .stat.speed { color: #44ff44; }
         .not-bound {
-            color: #aa00aa;
+            color: #ff55ff;
             font-style: italic;
-            margin-top: 15px;
+            margin-top: 12px;
             text-align: center;
             font-size: 13px;
-        }
-        .divider {
-            color: #666666;
-            margin: 8px 0;
-            text-align: center;
-        }
-        .effects {
-            color: #55ff55;
-            margin: 4px 0 4px 12px;
-            font-size: 14px;
-        }
-        .nbt {
-            color: #888888;
-            margin-top: 8px;
-            font-size: 12px;
-            text-align: right;
         }
     </style>`;
 
@@ -193,25 +153,25 @@ export function activate(context: vscode.ExtensionContext) {
                 }
 
                 // Type and Tier
-                content += `<div class="section-header">TYPE: [${convertHexColor(item.type || 'STAFF')}]<br>TIER: [${convertHexColor(item.tier || 'NORMAL')}]</div>`;
+                content += `<div class="section-header">TYPE: [${convertHexColor(item.type || 'STAFF')}]\nTIER: [${convertHexColor(item.tier || '1STAR')}]</div>`;
 
                 // Stats Section
                 if (item['attack-damage'] || item['attack-speed'] || item.defense || item.health || item.mana) {
                     content += `<div class="section-header">STATS:</div>`;
                     if (item['attack-damage']) {
-                        content += `<div class="stat">${convertStatName('attack-damage')} [${convertHexColor(String(item['attack-damage']))}]</div>`;
+                        content += `<div class="stat">⚔ ${convertHexColor('Sát thương')} [${convertHexColor(String(item['attack-damage']))}]</div>`;
                     }
                     if (item['attack-speed']) {
-                        content += `<div class="stat speed">${convertStatName('attack-speed')} [${convertHexColor(String(item['attack-speed']))}]</div>`;
+                        content += `<div class="stat speed">⚡ ${convertHexColor('Tốc độ đánh')} [${convertHexColor(String(item['attack-speed']))}]</div>`;
                     }
                     if (item.defense) {
-                        content += `<div class="stat">${convertStatName('defense')} [${convertHexColor(String(item.defense))}]</div>`;
+                        content += `<div class="stat">🛡 ${convertHexColor('Giáp')} [${convertHexColor(String(item.defense))}]</div>`;
                     }
                     if (item.health) {
-                        content += `<div class="stat">${convertStatName('health')} [${convertHexColor(String(item.health))}]</div>`;
+                        content += `<div class="stat">❤ ${convertHexColor('Máu')} [${convertHexColor(String(item.health))}]</div>`;
                     }
                     if (item.mana) {
-                        content += `<div class="stat">${convertStatName('mana')} [${convertHexColor(String(item.mana))}]</div>`;
+                        content += `<div class="stat">✦ ${convertHexColor('Mana')} [${convertHexColor(String(item.mana))}]</div>`;
                     }
                 }
 
