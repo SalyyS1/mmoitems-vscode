@@ -193,25 +193,25 @@ export function activate(context: vscode.ExtensionContext) {
                 }
 
                 // Type and Tier
-                content += `<div class="section-header">TYPE: [${item.type || 'STAFF'}]<br>TIER: [${item.tier || 'NORMAL'}]</div>`;
+                content += `<div class="section-header">TYPE: [${convertHexColor(item.type || 'STAFF')}]<br>TIER: [${convertHexColor(item.tier || 'NORMAL')}]</div>`;
 
                 // Stats Section
                 if (item['attack-damage'] || item['attack-speed'] || item.defense || item.health || item.mana) {
                     content += `<div class="section-header">STATS:</div>`;
                     if (item['attack-damage']) {
-                        content += `<div class="stat">⚔ Sát thương [${item['attack-damage']}]</div>`;
+                        content += `<div class="stat">${convertStatName('attack-damage')} [${convertHexColor(String(item['attack-damage']))}]</div>`;
                     }
                     if (item['attack-speed']) {
-                        content += `<div class="stat speed">⚡ Tốc độ đánh [${item['attack-speed']}]</div>`;
+                        content += `<div class="stat speed">${convertStatName('attack-speed')} [${convertHexColor(String(item['attack-speed']))}]</div>`;
                     }
                     if (item.defense) {
-                        content += `<div class="stat">🛡️ Giáp [${item.defense}]</div>`;
+                        content += `<div class="stat">${convertStatName('defense')} [${convertHexColor(String(item.defense))}]</div>`;
                     }
                     if (item.health) {
-                        content += `<div class="stat">❤️ Máu [${item.health}]</div>`;
+                        content += `<div class="stat">${convertStatName('health')} [${convertHexColor(String(item.health))}]</div>`;
                     }
                     if (item.mana) {
-                        content += `<div class="stat">🔷 Mana [${item.mana}]</div>`;
+                        content += `<div class="stat">${convertStatName('mana')} [${convertHexColor(String(item.mana))}]</div>`;
                     }
                 }
 
@@ -242,15 +242,13 @@ export function activate(context: vscode.ExtensionContext) {
         return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${content}</body></html>`;
     }
 
-
-
     function convertStatName(stat: string): string {
         const mapping: Record<string, string> = {
-            'attack-damage': '⚔️ Sát thương',
-            'attack-speed': '⏩ Tốc độ đánh',
-            'defense': '🛡️ Giáp',
-            'health': '❤️ Máu',
-            'mana': '🔷 Mana'
+            'attack-damage': convertHexColor('&#ff5555⚔️ Sát thương'),
+            'attack-speed': convertHexColor('&#55ff55⏩ Tốc độ đánh'),
+            'defense': convertHexColor('&#5555ff🛡️ Giáp'),
+            'health': convertHexColor('&#ff5555❤️ Máu'),
+            'mana': convertHexColor('&#5555ff🔷 Mana')
         };
         return mapping[stat] || stat;
     }
