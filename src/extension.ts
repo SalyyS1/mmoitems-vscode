@@ -89,27 +89,30 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
+    const PREVIEW_STYLES = `<style>
+        body { font-family: Minecraft, Arial, sans-serif; background-color: #1a1a1a; color: white; padding: 10px; }
+        .tooltip { border: 2px solid #ffd700; background-color: rgba(0, 0, 0, 0.8); padding: 15px; width: 300px; margin: 10px; }
+        .title { font-size: 16px; margin-bottom: 8px; }
+        .requirements { color: #ff5555; margin: 8px 0; }
+        .requirements .class { color: #55ffff; }
+        .requirements .level { color: #ffff55; }
+        .section-header { color: #aaaaaa; margin: 12px 0 4px 0; }
+        .stat { color: #ff5555; margin: 2px 0 2px 8px; }
+        .stat.speed { color: #55ff55; }
+        .stat.crit { color: #ffff55; }
+        .stat.magic { color: #ff55ff; }
+        .stat.lifesteal { color: #ff5555; }
+        .ability { color: #55ff55; margin: 2px 0 2px 8px; }
+        .enchant { color: #ff55ff; margin: 2px 0 2px 8px; }
+        .elements { margin-top: 8px; }
+        .element { color: #55ffff; margin: 2px 0 2px 8px; }
+        .not-bound { color: #aa00aa; font-style: italic; margin-top: 12px; }
+        .divider { color: #666666; margin: 8px 0; }
+    </style>`;
+
     function getPreviewHtml(data: Record<string, any>): string {
-        let content = `<style>
-            body { font-family: Minecraft, Arial, sans-serif; background-color: #1a1a1a; color: white; padding: 10px; }
-            .tooltip { border: 2px solid #ffd700; background-color: rgba(0, 0, 0, 0.8); padding: 15px; width: 300px; margin: 10px; }
-            .title { font-size: 16px; margin-bottom: 8px; }
-            .requirements { color: #ff5555; margin: 8px 0; }
-            .requirements .class { color: #55ffff; }
-            .requirements .level { color: #ffff55; }
-            .section-header { color: #aaaaaa; margin: 12px 0 4px 0; }
-            .stat { color: #ff5555; margin: 2px 0 2px 8px; }
-            .stat.speed { color: #55ff55; }
-            .stat.crit { color: #ffff55; }
-            .stat.magic { color: #ff55ff; }
-            .stat.lifesteal { color: #ff5555; }
-            .ability { color: #55ff55; margin: 2px 0 2px 8px; }
-            .enchant { color: #ff55ff; margin: 2px 0 2px 8px; }
-            .elements { margin-top: 8px; }
-            .element { color: #55ffff; margin: 2px 0 2px 8px; }
-            .not-bound { color: #aa00aa; font-style: italic; margin-top: 12px; }
-            .divider { color: #666666; margin: 8px 0; }
-        </style>`;
+        const contentParts: string[] = [PREVIEW_STYLES];
+        let content = '';
 
         const statOrder = [
             'tier',
@@ -281,8 +284,10 @@ export function activate(context: vscode.ExtensionContext) {
 
     function convertHexColor(text: string): string {
         return text
-            .replace(/&#([0-9a-fA-F]{6})/g, (_, hex) => `<span style="color:#${hex}">`)
-            .replace(/&([0-9a-fA-F])/g, (_, code) => `<span style="color:${convertMinecraftColor(code)}">`)
+            .replace(/&#([0-9a-fA-F]{6})/g, (_, hex) => `<span style="color:#${hex}">`)  // Handle &#RRGGBB format
+            .replace(/<#([0-9a-fA-F]{6})>/g, (_, hex) => `<span style="color:#${hex}">`)  // Handle <#RRGGBB> format
+            .replace(/&([0-9a-fA-F])/g, (_, code) => `<span style="color:${convertMinecraftColor(code)}">`)  // Handle &0-9a-f format
+            .replace(/\{#([0-9a-fA-F]{6})\}/g, (_, hex) => `<span style="color:#${hex}">`)  // Handle {#RRGGBB} format
             .replace(/<\/?span>/g, '') + '</span>';
     }
 
@@ -329,20 +334,22 @@ export function activate(context: vscode.ExtensionContext) {
             const newYamlData: Record<string, any> = {};
             for (const key in yamlData) {
                 if (yamlData[key]?.base) {
+                    let previousItem = yamlData[key].base;
                     for (let i = 1; i <= scaleAmount; i++) {
                         const newItemKey = `${key}_${i + 1}`;
                         newYamlData[newItemKey] = JSON.parse(JSON.stringify(yamlData[key]));
                         const newItem = newYamlData[newItemKey].base;
-                        const currentScaleFactor = 1 + (baseScaleFactor * i);
+                        const currentScaleFactor = 1 + baseScaleFactor;
 
                         ['attack-damage', 'attack-speed', 'defense', 'health'].forEach(stat => {
-                            if (newItem[stat] !== undefined) {
-                                const baseValue = parseFloat(yamlData[key].base[stat]);
+                            if (previousItem[stat] !== undefined) {
+                                const baseValue = parseFloat(previousItem[stat]);
                                 newItem[stat] = (baseValue * currentScaleFactor).toFixed(2);
                             }
                         });
 
                         newItem.name = updateItemName(newItem.name, i);
+                        previousItem = newItem; // Update previous item for next iteration
                     }
                 }
             }
@@ -359,7 +366,8 @@ export function activate(context: vscode.ExtensionContext) {
 
     function updateItemName(name: string, levelIncrease: number): string {
         const match = name.match(/Lv\.(\d+)/);
-        const newLevel = match ? Number(match[1]) + levelIncrease : 2;
+        const currentLevel = match ? Number(match[1]) : 1;
+        const newLevel = currentLevel + levelIncrease;
         return name.replace(/(&8\[&elv\.\d+&8\])?$/, ` &8[&elv.${newLevel}&8]`);
     }
 
