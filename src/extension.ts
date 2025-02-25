@@ -90,183 +90,156 @@ export function activate(context: vscode.ExtensionContext) {
     });
 
     const PREVIEW_STYLES = `<style>
-        body { font-family: Minecraft, Arial, sans-serif; background-color: #1a1a1a; color: white; padding: 10px; }
-        .tooltip { border: 2px solid #ffd700; background-color: rgba(0, 0, 0, 0.8); padding: 15px; width: 300px; margin: 10px; }
-        .title { font-size: 16px; margin-bottom: 8px; }
-        .requirements { color: #ff5555; margin: 8px 0; }
+        body { 
+            font-family: 'Minecraft', 'Arial', sans-serif;
+            background-color: #2c2c2c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .tooltip {
+            border: 2px solid #4a4a4a;
+            background-color: rgba(16, 16, 16, 0.94);
+            padding: 12px;
+            width: 320px;
+            margin: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            border-radius: 4px;
+        }
+        .title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        .requirements {
+            color: #ff5555;
+            margin: 10px 0;
+            font-size: 14px;
+        }
         .requirements .class { color: #55ffff; }
         .requirements .level { color: #ffff55; }
-        .section-header { color: #aaaaaa; margin: 12px 0 4px 0; }
-        .stat { color: #ff5555; margin: 2px 0 2px 8px; }
+        .section-header {
+            color: #aaaaaa;
+            margin: 12px 0 6px 0;
+            font-size: 15px;
+            border-bottom: 1px solid #4a4a4a;
+            padding-bottom: 4px;
+        }
+        .stat {
+            color: #ff5555;
+            margin: 4px 0 4px 12px;
+            font-size: 14px;
+        }
         .stat.speed { color: #55ff55; }
         .stat.crit { color: #ffff55; }
         .stat.magic { color: #ff55ff; }
         .stat.lifesteal { color: #ff5555; }
-        .ability { color: #55ff55; margin: 2px 0 2px 8px; }
-        .enchant { color: #ff55ff; margin: 2px 0 2px 8px; }
-        .elements { margin-top: 8px; }
-        .element { color: #55ffff; margin: 2px 0 2px 8px; }
-        .not-bound { color: #aa00aa; font-style: italic; margin-top: 12px; }
-        .divider { color: #666666; margin: 8px 0; }
+        .ability {
+            color: #55ff55;
+            margin: 4px 0 4px 12px;
+            font-size: 14px;
+        }
+        .enchant {
+            color: #ff55ff;
+            margin: 4px 0 4px 12px;
+            font-size: 14px;
+        }
+        .elements { margin-top: 10px; }
+        .element {
+            color: #55ffff;
+            margin: 4px 0 4px 12px;
+            font-size: 14px;
+        }
+        .not-bound {
+            color: #aa00aa;
+            font-style: italic;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .divider {
+            color: #666666;
+            margin: 8px 0;
+            text-align: center;
+        }
+        .effects {
+            color: #55ff55;
+            margin: 4px 0 4px 12px;
+            font-size: 14px;
+        }
+        .nbt {
+            color: #888888;
+            margin-top: 8px;
+            font-size: 12px;
+            text-align: right;
+        }
     </style>`;
 
     function getPreviewHtml(data: Record<string, any>): string {
         const contentParts: string[] = [PREVIEW_STYLES];
         let content = '';
 
-        const statOrder = [
-            'tier',
-            'elements',
-            'enchantments',
-            'attack-damage',
-            'knockback',
-            'recoil',
-            'note-weight',
-            'attack-speed',
-            'arrow-velocity',
-            'critical-strike-chance',
-            'critical-strike-power',
-            'skill-critical-strike-chance',
-            'skill-critical-strike-power',
-            'range',
-            'pvp-damage',
-            'pve-damage',
-            'magic-damage',
-            'defense',
-            'max-health',
-            'max-mana',
-            'movement-speed',
-            'lifesteal'
-        ];
-
         for (const key in data) {
             if (data[key]?.base) {
                 const item = data[key].base;
-                const material = item.material || "UNKNOWN";
-                const materialIconUrl = `https://minecraft.wiki/images/${material}.png`;
-
                 content += `<div class="tooltip">`;
 
+                // Item Name
                 if (typeof item.name === 'string') {
                     content += `<div class="title">${convertHexColor(item.name)}</div>`;
                 }
 
-                // Requirements
-                content += `<div class="requirements">`;
-                if (item.class) {
-                    content += `CLASS: <span class="class">${item.class}</span><br>`;
-                }
-                if (item.level) {
-                    content += `LEVEL: <span class="level">${item.level}</span>`;
-                }
-                content += `</div>`;
-
                 // Type and Tier
-                content += `<div class="section-header">TYPE: [STAFF]<br>TIER: [${item.tier || 'NORMAL'}]</div>`;
+                content += `<div class="section-header">TYPE: [${item.type || 'STAFF'}]<br>TIER: [${item.tier || 'NORMAL'}]</div>`;
 
-                // Stats Section following lore-format order
-                content += `<div class="section-header">STATS:</div>`;
-                
-                statOrder.forEach(stat => {
-                    if (stat === 'tier' && item.tier) {
-                        content += `<div class="divider">&f 뀁</div>`;
-                        content += `<div class="stat">[${item.tier}]</div>`;
-                    } else if (stat === 'elements' && (item.wind || item.ice || item.light)) {
-                        content += `<div class="divider">&f 뀁</div>`;
-                        if (item.wind) content += `<div class="element">☯ WIND [${item.wind}]</div>`;
-                        if (item.ice) content += `<div class="element">☯ ICE [${item.ice}]</div>`;
-                        if (item.light) content += `<div class="element">☯ LIGHT [${item.light}]</div>`;
-                    } else if (stat === 'enchantments' && item.enchantments) {
-                        content += `<div class="divider">&f 뀁</div>`;
-                        for (const enchant in item.enchantments) {
-                            content += `<div class="enchant">✦ ${enchant} ${item.enchantments[enchant]}</div>`;
-                        }
-                    } else if (item[stat]) {
-                        let statClass = 'stat';
-                        let prefix = '';
-                        let suffix = '';
-                        
-                        switch(stat) {
-                            case 'attack-damage':
-                                prefix = '⚔ ';
-                                break;
-                            case 'attack-speed':
-                                statClass += ' speed';
-                                prefix = '⚡ ';
-                                break;
-                            case 'critical-strike-chance':
-                                statClass += ' crit';
-                                prefix = '✧ ';
-                                suffix = '%';
-                                break;
-                            case 'magic-damage':
-                                statClass += ' magic';
-                                prefix = '✦ ';
-                                suffix = '%';
-                                break;
-                            case 'lifesteal':
-                                statClass += ' lifesteal';
-                                prefix = '❤ ';
-                                suffix = '%';
-                                break;
-                        }
-                        
-                        content += `<div class="${statClass}">${prefix}${convertStatName(stat)} [${item[stat]}${suffix}]</div>`;
+                // Stats Section
+                if (item['attack-damage'] || item['attack-speed'] || item.defense || item.health || item.mana) {
+                    content += `<div class="section-header">STATS:</div>`;
+                    if (item['attack-damage']) {
+                        content += `<div class="stat">⚔ Sát thương [${item['attack-damage']}]</div>`;
                     }
-                });
-
-
-                // Abilities Section
-                if (item.abilities) {
-                    content += `<div class="section-header">ABILITIES:</div>`;
-                    for (const ability in item.abilities) {
-                        content += `<div class="ability">➤ ${ability}</div>`;
+                    if (item['attack-speed']) {
+                        content += `<div class="stat speed">⚡ Tốc độ đánh [${item['attack-speed']}]</div>`;
+                    }
+                    if (item.defense) {
+                        content += `<div class="stat">🛡️ Giáp [${item.defense}]</div>`;
+                    }
+                    if (item.health) {
+                        content += `<div class="stat">❤️ Máu [${item.health}]</div>`;
+                    }
+                    if (item.mana) {
+                        content += `<div class="stat">🔷 Mana [${item.mana}]</div>`;
                     }
                 }
 
                 // Enchantments Section
-                if (item.enchantments) {
+                if (item.enchantments && Object.keys(item.enchantments).length > 0) {
                     content += `<div class="section-header">ENCHANTMENTS:</div>`;
                     for (const enchant in item.enchantments) {
                         content += `<div class="enchant">✦ ${enchant} ${item.enchantments[enchant]}</div>`;
                     }
                 }
 
-                // Effects
-                const effects = ['SPEED', 'JUMP', 'GLOWING'].filter(effect => item[effect.toLowerCase()]);
-                if (effects.length > 0) {
-                    effects.forEach(effect => {
-                        const level = item[effect.toLowerCase()] || 'I';
-                        content += `<div class="effects">⚡ ${effect} / ${level}</div>`;
-                    });
-                }
-
-                // Elements
-                const elements = [
-                    { name: 'WIND', value: item.wind },
-                    { name: 'ICE', value: item.ice },
-                    { name: 'LIGHT', value: item.light }
-                ].filter(elem => elem.value);
-
+                // Elements Section
+                const elements = ['wind', 'ice', 'light'].filter(elem => item[elem]);
                 if (elements.length > 0) {
+                    content += `<div class="section-header">ELEMENTS:</div>`;
                     elements.forEach(elem => {
-                        content += `<div class="element ${elem.name.toLowerCase()}">☯ ${elem.name} [${elem.value}]</div>`;
+                        content += `<div class="element">☯ ${elem.toUpperCase()} [${item[elem]}]</div>`;
                     });
                 }
 
                 // Not Bound Message
                 content += `<div class="not-bound">KHÔNG BỊ RÀNG BUỘC</div>`;
 
-                // NBT Tags
-                if (item.nbt) {
-                    content += `<div class="nbt">NBT: ${item.nbt} tag(s)</div>`;
-                }
-
-                content += `</div><br>`;
+                content += `</div>`;
             }
         }
 
-        return `<html><body>${content}</body></html>`;
+        return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${content}</body></html>`;
     }
 
 
