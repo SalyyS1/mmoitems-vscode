@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+	  {
+		"label": "watch",
+		"type": "shell",
+		"command": "npx tsc --watch",
+		"problemMatcher": ["$tsc-watch"],
+		"group": {
+		  "kind": "build",
+		  "isDefault": true
+		}
+	  }
+	]
+  }
