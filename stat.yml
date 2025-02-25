@@ -1,0 +1,181 @@
+attack-damage: '&f &f <#AEC6CF>sáᴛ ᴛʜươɴɢ: &f&8[<#62f5a2>{value}&8]'
+attack-speed: '&f &f <#AEC6CF>ᴛốᴄ độ đáɴʜ: &f&8[<#62f5a2>{value}&8]'
+critical-strike-chance: '&f &f <#FBE7C6>ᴛỉ ʟệ ᴄʜí ᴍạɴɢ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+critical-strike-power: '&f &f <#FBE7C6>sáᴛ ᴛʜươɴɢ ᴄʜí ᴍạɴɢ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+skill-critical-strike-chance: '&f &f <#ecacec>Skill Crit Chance: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+skill-critical-strike-power: '&f &f <#ecacec>Skill Crit Power: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+range: '&f &f <#e8bc9c>ᴛầᴍ đáɴʜ: &f&8[<#62f5a2>{value}&8]'
+mana-cost: '&f &f &7Uses &b&8[<#62f5a2>{value}&8] Mana'
+stamina-cost: '&f &f &7Uses &b&8[<#62f5a2>{value}&8] Stamina'
+arrow-velocity: '&f &f <#c7e3e6>ᴛốᴄ độ ᴍũɪ ᴛêɴ: &f&8[<#62f5a2>{value}&8]'
+blunt-power: '&f &3 &7■ ᴄàɴ ǫᴜʏéᴛ: &f&8[<#62f5a2>{value}&8]'
+blunt-rating: '&f &3 &7■ ᴛỉ ʟệ ǫᴜʏéᴛ: &f&8[<#62f5a2>{value}%&8]'
+two-handed: '&f &3 &7■ ʜᴀɪ ᴛᴀʏ'
+handworn: '&f &3 &7■ Handworn'
+knockback: '&f &3 &7■ Bật lùi: &f&8[<#62f5a2>{value}&8]'
+recoil: '&f &3 &7■ Độ giật: &f&8[<#62f5a2>{value}%&8]'
+note-weight: '&f &3 &7■ Note Weight: &f&8[<#62f5a2>{value}&8]'
+lifesteal: '&f &f <#800000>Lifesteal: &f&8[<#62f5a2>{value}%&8]'
+spell-vampirism: '&f &f <#702963>Spell Vamp: &f&8[<#62f5a2>{value}%&8]'
+
+# Extra Damage
+pve-damage: '&f &f <#fcc42c>sáᴛ ᴛʜươɴɢ ǫᴜáɪ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+pvp-damage: '&f &f <#FF5733>sáᴛ ᴛʜươɴɢ ɴɢườɪ ᴄʜơɪ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+magic-damage: '&f &f <#C3B1E1>sáᴛ ᴛʜươɴɢ ᴄʜᴜẩɴ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+weapon-damage: '&f &f <#FF5733>sáᴛ ᴛʜươɴɢ ᴠũ ᴋʜí: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+undead-damage: '&f <#FAA0A0>Ꭹ &7sáᴛ ᴛʜươɴɢ thây ma: &8[<#66fa98><plus><#62f5a2>{value}%&8]' #
+skill-damage: '&f &f <#C3B1E1>sáᴛ ᴛʜươɴɢ ᴋỹ ɴăɴɢ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+physical-damage: '&f &f <#FAA0A0>sáᴛ ᴛʜươɴɢ ᴠậᴛ ʟý: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+projectile-damage: '&f &f <#FF5733>sáᴛ ᴛʜươɴɢ ᴍũɪ ᴛêɴ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+goop-misc-a: ' <#f7d18f>&l <#f1f797>Magic Damage Scaling: <#66fa98>&8[<#62f5a2>{value}%&8]'
+
+# Abilities (changed in MI 6.9.5)
+ability:
+  general-format: "&8| &7{trigger} &8|&e|&8| &7&l{ability}"
+  modifier-if-any: "\n" # Appended to general-format if the skill has at least one modifier
+  modifier-foreach: "&7{modifier}&8: &f{value}"
+  modifier-splitter: " &8&l|&7 "
+  modifiers-per-line: 3
+  ability-splitter:
+    enabled: true
+    format: ''
+
+# Armor Stats
+block-power: '&f &f <#9cacb4>đỡ đòɴ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+block-rating: '&f &f <#9cacb4>ᴛỉ ʟệ đỡ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+block-cooldown-reduction: '&f &f <#9cacb4>ɢɪảᴍ ᴛʜờɪ ɢɪᴀɴ đỡ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+dodge-rating: '&f &f <#9ca4f4>ᴛỉ ʟệ ɴé ᴛʀáɴʜ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+dodge-cooldown-reduction: '&f &f <#9ca4f4>ɢɪảᴍ ᴛʜờɪ ɢɪᴀɴ ɴé: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+parry-rating: '&f &f <#7c748c>ᴛỉ ʟệ ᴄʜôɴ ᴠùɪ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+parry-cooldown-reduction: '&f &f <#7c748c>ɢɪảᴍ ᴛʜờɪ ɢɪᴀɴ ᴄʜôɴ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+armor: '&f &f <#cfcfc4>ɢɪáᴘ: &8[<#66fa98><plus><#62f5a2>{value}&8]'
+armor-toughness: '&f &f <#cfcfc4>độ ʙềɴ ɢɪáᴘ: &8[<#66fa98><plus><#62f5a2>{value}&8]'
+knockback-resistance: '&f &f <#0096FF>ᴋʜáɴɢ ʙậᴛ ʟùɪ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+max-health: '&f &f <#D22B2B>sɪɴʜ ʟựᴄ:&f &8[<#62f5a2><plus>{value}&8]'
+movement-speed: '&f &f <#c7c4bf>ᴛốᴄ độ ᴅɪ ᴄʜᴜʏểɴ: &f&8[<#62f5a2>{value}/s&8]'
+
+# Damage Reduction
+defense: '&f &f <#cfcfc4>ɢɪáᴘ: &8[<#66fa98><plus><#62f5a2>{value}&8]'
+damage-reduction: '&f  <#cfcfc4>ɢɪảᴍ sáᴛ ᴛʜươɴɢ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+fall-damage-reduction: '&f <HEXADD8E6> ɢɪảᴍ sáᴛ ᴛʜươɴɢ rơi: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+fire-damage-reduction: '&f <HEXFFD580> ɢɪảᴍ sáᴛ ᴛʜươɴɢ cháy: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+magic-damage-reduction: '&f <#C3B1E1> ɢɪảᴍ sáᴛ ᴛʜươɴɢ ᴄʜᴜẩɴ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+projectile-damage-reduction: '&f &6 ɢɪảᴍ sáᴛ ᴛʜươɴɢ bắn: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+physical-damage-reduction: '&f <HEXFFA07A> ɢɪảᴍ sáᴛ ᴛʜươɴɢ ᴠậᴛ ʟý: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+pve-damage-reduction: '&f <#fcc42c> ɢɪảᴍ sáᴛ ᴛʜươɴɢ ǫᴜáɪ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+pvp-damage-reduction: '&f <#FF5733> ɢɪảᴍ sáᴛ ᴛʜươɴɢ ɴɢườɪ ᴄʜơɪ: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+
+# RPG stats
+health-regeneration: ' <#f1fab1>&l♥⇈ &4ᴛốᴄ độ ʜồɪ sɪɴʜ ʟựᴄ: <#66fa98>&8[<#62f5a2>{value}%&8]'
+max-mana: ' <#fac0f0>&l♡ <#fac0f0>Năng lượng: <#66fa98>&8[<#62f5a2>{value}&8]'
+mana-regeneration: ' <#66fa98>&l⇈ <#fac0f0>ᴛốᴄ độ ʜồɪ năng lượng: <#66fa98>&8[<#62f5a2>{value}&8]'
+max-stamina: ' <#f1f797> Thể lực tối đa: <#66fa98>&8[<#62f5a2>{value}&8]'
+stamina-regeneration: ' <#f1f797> Thể lực ʜồɪ: <#66fa98>&8[<#62f5a2>{value}&8]'
+cooldown-reduction: ' <#66fa98>&f &eThời gian ʜồɪ: <#66fa98>&8[<#62f5a2>{value}&8]&ls'
+additional-experience: ' <#f1f797> Kinh nghiệm: <#66fa98>&8[<#62f5a2>{value}%&8]'
+additional-experience-alchemy: '&f &7■ Additional Alchemy Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-enchanting: '&f &7■ Additional Enchanting Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-farming: '&f &7■ Additional Farming Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-fishing: '&f &7■ Additional Fishing Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-mining: '&f &7■ Additional Mining Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-smelting: '&f &7■ Additional Smelting Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-smithing: '&f &7■ Additional Smithing Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+additional-experience-woodcutting: '&f &7■ Additional Woodcutting Experience: &8[<#66fa98><plus><#62f5a2>{value}%&8]'
+
+# 1.20.2+ Attributes
+block-break-speed: '&3 &7■ Mining Speed: &f<plus>{value}'
+block-interaction-range: '&3 &7■ Range: &f<plus>{value}' # Range for interacting with blocks & mining.
+entity-interaction-range: '&3 &7■ Combat Range: &f<plus>{value}'
+fall-damage-multiplier: '&3 &7■ Fall Damage: &f<plus>{value}%'
+gravity: '&3 &7■ Force of Gravity: &f<plus>{value}%'
+jump-strength: '&3 &7■ Jump Strength: &f<plus>{value}'
+max-absorption: '&3 &7■ Max Absorption: &f<plus>{value}'
+safe-fall-distance: '&3 &7■ Safe Fall Distance: &f<plus>{value}'
+scale: '&3 &7■ Size: &f<plus>{value}%'
+step-height: '&3 &7■ Smooth Walking: &f<plus>{value}'
+burning-time: '&3 &7■ Burning Time: &f<plus>{value}%'
+explosion-knockback-resistance: '&3 &7■ Explosion Knockback Resistance: &f<plus>{value}%'
+mining-efficiency: '&3 &7■ Mining Efficiency: &f<plus>{value}'
+movement-efficiency: '&3 &7■ Movement Efficiency: &f<plus>{value}%'
+oxygen-bonus: '&3 &7■ Waterbreathing: &f<plus>{value}'
+sneaking-speed: '&3 &7■ Sneaking Speed: &f<plus>{value}%'
+submerged-mining-speed: '&3 &7■ Underwater Mining Speed: &f<plus>{value}%'
+sweeping-damage-ratio: '&3 &7■ Sweeping Damage: &f<plus>{value}%'
+water-movement-efficiency: '&3 &7■ Underwater Movement Speed: &f<plus>{value}%'
+
+# Extra Options
+perm-effects: '&3 &7■ Permanent &f{effect}'
+commands: '&3 &7■ Command: &f{format} &3 &7(&f{cooldown}&3 &7s)'
+item-cooldown: '&3 &7■ &f{value}&3 &7s Cooldown'
+arrow-potion-effects: '&3 &7■ Arrow Effect: &f{effect}'
+
+# Consumables
+restore-health: '&3 &7■ Restores &f{value} &7Health'
+restore-food: '&3 &7■ Restores &f{value} &7Food'
+restore-saturation: '&3 &7■ Restores &f{value} &7Saturation'
+restore-mana: '&3 &7■ Restores &f{value} &7Mana'
+restore-stamina: '&3 &7■ Restores &f{value} &7Stamina'
+effects: '&3 &7■ Grants &f{effect} &7for &f{duration} &7s'
+repair: '&3 &7■ Repair: &f{value}'
+repair-percent: '&3 &7■ Repair: &f{value}%'
+can-identify: '&3 &7■ Can identify items.'
+can-deconstruct: '&3 &7■ Can deconstruct tiered items.'
+can-deskin: '&3 &7■ Can de-skin skinned items.'
+success-rate: '&3 &7■ Success Rate: &a&l{value}%'
+max-consume: '&3 &7■ &f{value} &7Uses Left'
+
+# Gem Stones
+gem-stone-lore: '&8&l[&2&l*&8&l] &aDrag onto an item &7to apply!'
+gem-sockets:
+  empty: '&a◆ Empty {name} Gem Socket'
+  filled: '&a◆ {name}'
+
+# Soulbound
+soulbinding-chance: '&3 &7■ Has a &a{value}% &7chance to bind your item.'
+soulbound-break-chance: '&3 &7■ Has a &a{value}% &7chance to break soulbounds.'
+soulbound-level: '&3 &7■ Level &e{value} &7Soulbound'
+
+# Tools
+autosmelt: '&3 &7■ &fAutosmelt'
+bouncing-crack: '&3 &7■ &fBouncing Crack'
+pickaxe-power: '&3 &7■ &fPickaxe Power: &a{value}'
+durability: '&7Durability: {current} / {max}'
+
+# General
+item-type: '&c{type}'
+tier: '&3 &7Tier: {value}'
+required-class: '&3 &7{value} Item'
+required-level: '&eRequires Lvl {value}'
+
+# MMOCore Attributes
+required-dexterity: '&eRequires &c{value} &eDexterity'
+required-strength: '&eRequires &c{value} &eStrength'
+required-intelligence: '&eRequires &c{value} &eIntelligence'
+
+additional-dexterity: '&3 &7■ Extra Dexterity: &f<plus>{value}'
+additional-strength: '&3 &7■ Extra Strength: &f<plus>{value}'
+additional-intelligence: '&3 &7■ Extra Intelligence: &f<plus>{value}'
+
+# MMOCore Professions
+profession-alchemy: '&eRequires Alchemy Lvl {value}'
+profession-enchanting: '&eRequires Enchanting Lvl {value}'
+profession-farming: '&eRequires Farming Lvl {value}'
+profession-fishing: '&eRequires Fishing Lvl {value}'
+profession-mining: '&eRequires Mining Lvl {value}'
+profession-smelting: '&eRequires Smelting Lvl {value}'
+profession-smithing: '&eRequires Smithing Lvl {value}'
+profession-woodcutting: '&eRequires Woodcutting Lvl {value}'
+
+# Heroes stats
+required-secondary-hero-level: '&eRequires 2nd Hero Lvl {value}'
+
+# Elemental Stat Formats
+element:
+  damage: '{color}{icon}&7 {value} {element} Damage'
+  damage-percent: '{color}{icon}&7 +{value}% {element} Damage'
+  defense: '{color}{icon}&7 {value} {element} Defense'
+  defense-percent: '{color}{icon}&7 +{value}% {element} Defense'
+  weakness: '{color}{icon}&7 {value}% {element} Weakness'
+
+# Custom stats
+custom-myluck: '&3 &7■ Luck: &f<plus>{value}'

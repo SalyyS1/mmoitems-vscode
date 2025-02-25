@@ -91,15 +91,50 @@ export function activate(context: vscode.ExtensionContext) {
 
     function getPreviewHtml(data: Record<string, any>): string {
         let content = `<style>
-            body { font-family: Arial, sans-serif; background-color: #222; color: white; padding: 10px; }
-            .tooltip { border: 2px solid gold; background: #333; padding: 10px; width: 280px; border-radius: 5px; }
-            .title { font-size: 16px; font-weight: bold; color: cyan; display: flex; align-items: center; }
-            .material-icon { width: 20px; height: 20px; margin-right: 5px; }
-            .lore { font-style: italic; color: gray; margin-top: 5px; }
-            .stat { color: lightblue; }
-            .enchant { color: orange; }
-            .tier { font-weight: bold; color: gold; }
+            body { font-family: Minecraft, Arial, sans-serif; background-color: #1a1a1a; color: white; padding: 10px; }
+            .tooltip { border: 2px solid #ffd700; background-color: rgba(0, 0, 0, 0.8); padding: 15px; width: 300px; margin: 10px; }
+            .title { font-size: 16px; margin-bottom: 8px; }
+            .requirements { color: #ff5555; margin: 8px 0; }
+            .requirements .class { color: #55ffff; }
+            .requirements .level { color: #ffff55; }
+            .section-header { color: #aaaaaa; margin: 12px 0 4px 0; }
+            .stat { color: #ff5555; margin: 2px 0 2px 8px; }
+            .stat.speed { color: #55ff55; }
+            .stat.crit { color: #ffff55; }
+            .stat.magic { color: #ff55ff; }
+            .stat.lifesteal { color: #ff5555; }
+            .ability { color: #55ff55; margin: 2px 0 2px 8px; }
+            .enchant { color: #ff55ff; margin: 2px 0 2px 8px; }
+            .elements { margin-top: 8px; }
+            .element { color: #55ffff; margin: 2px 0 2px 8px; }
+            .not-bound { color: #aa00aa; font-style: italic; margin-top: 12px; }
+            .divider { color: #666666; margin: 8px 0; }
         </style>`;
+
+        const statOrder = [
+            'tier',
+            'elements',
+            'enchantments',
+            'attack-damage',
+            'knockback',
+            'recoil',
+            'note-weight',
+            'attack-speed',
+            'arrow-velocity',
+            'critical-strike-chance',
+            'critical-strike-power',
+            'skill-critical-strike-chance',
+            'skill-critical-strike-power',
+            'range',
+            'pvp-damage',
+            'pve-damage',
+            'magic-damage',
+            'defense',
+            'max-health',
+            'max-mana',
+            'movement-speed',
+            'lifesteal'
+        ];
 
         for (const key in data) {
             if (data[key]?.base) {
@@ -109,40 +144,119 @@ export function activate(context: vscode.ExtensionContext) {
 
                 content += `<div class="tooltip">`;
 
-                // 💠 Hiển thị icon material + tên item
                 if (typeof item.name === 'string') {
-                    content += `<div class="title">
-                                    <img src="${materialIconUrl}" class="material-icon" onerror="this.style.display='none'">
-                                    ${convertHexColor(item.name)}
-                                </div>`;
-                }
-                // Kiểm tra xem lore có phải là mảng không
-                if (Array.isArray(item.lore)) {
-                    content += `<div class="lore">${item.lore.map((line: string) => convertHexColor(line)).join('<br>')}</div>`;
-                } else if (typeof item.lore === 'string') {
-                    content += `<div class="lore">${convertHexColor(item.lore)}</div>`;
+                    content += `<div class="title">${convertHexColor(item.name)}</div>`;
                 }
 
-                // 🛡️ Hiển thị stats
-                const stats = ['attack-damage', 'attack-speed', 'defense', 'health', 'mana'];
-                stats.forEach(stat => {
-                    if (item[stat] !== undefined) {
-                        const statName = convertStatName(stat);
-                        content += `<div class="stat">➜ ${statName}: ${item[stat]}</div>`;
+                // Requirements
+                content += `<div class="requirements">`;
+                if (item.class) {
+                    content += `CLASS: <span class="class">${item.class}</span><br>`;
+                }
+                if (item.level) {
+                    content += `LEVEL: <span class="level">${item.level}</span>`;
+                }
+                content += `</div>`;
+
+                // Type and Tier
+                content += `<div class="section-header">TYPE: [STAFF]<br>TIER: [${item.tier || 'NORMAL'}]</div>`;
+
+                // Stats Section following lore-format order
+                content += `<div class="section-header">STATS:</div>`;
+                
+                statOrder.forEach(stat => {
+                    if (stat === 'tier' && item.tier) {
+                        content += `<div class="divider">&f 뀁</div>`;
+                        content += `<div class="stat">[${item.tier}]</div>`;
+                    } else if (stat === 'elements' && (item.wind || item.ice || item.light)) {
+                        content += `<div class="divider">&f 뀁</div>`;
+                        if (item.wind) content += `<div class="element">☯ WIND [${item.wind}]</div>`;
+                        if (item.ice) content += `<div class="element">☯ ICE [${item.ice}]</div>`;
+                        if (item.light) content += `<div class="element">☯ LIGHT [${item.light}]</div>`;
+                    } else if (stat === 'enchantments' && item.enchantments) {
+                        content += `<div class="divider">&f 뀁</div>`;
+                        for (const enchant in item.enchantments) {
+                            content += `<div class="enchant">✦ ${enchant} ${item.enchantments[enchant]}</div>`;
+                        }
+                    } else if (item[stat]) {
+                        let statClass = 'stat';
+                        let prefix = '';
+                        let suffix = '';
+                        
+                        switch(stat) {
+                            case 'attack-damage':
+                                prefix = '⚔ ';
+                                break;
+                            case 'attack-speed':
+                                statClass += ' speed';
+                                prefix = '⚡ ';
+                                break;
+                            case 'critical-strike-chance':
+                                statClass += ' crit';
+                                prefix = '✧ ';
+                                suffix = '%';
+                                break;
+                            case 'magic-damage':
+                                statClass += ' magic';
+                                prefix = '✦ ';
+                                suffix = '%';
+                                break;
+                            case 'lifesteal':
+                                statClass += ' lifesteal';
+                                prefix = '❤ ';
+                                suffix = '%';
+                                break;
+                        }
+                        
+                        content += `<div class="${statClass}">${prefix}${convertStatName(stat)} [${item[stat]}${suffix}]</div>`;
                     }
                 });
 
-                // ✨ Hiển thị enchantments
-                if (typeof item.enchantments === 'object' && item.enchantments !== null) {
-                    content += `<div class="enchant">Enchantments:</div>`;
-                    for (const enchant in item.enchantments) {
-                        content += `<div class="enchant">- ${enchant} ${item.enchantments[enchant]}</div>`;
+
+                // Abilities Section
+                if (item.abilities) {
+                    content += `<div class="section-header">ABILITIES:</div>`;
+                    for (const ability in item.abilities) {
+                        content += `<div class="ability">➤ ${ability}</div>`;
                     }
                 }
 
-                // ⭐ Hiển thị tier
-                if (typeof item.tier === 'string') {
-                    content += `<div class="tier">Tier: ${item.tier}</div>`;
+                // Enchantments Section
+                if (item.enchantments) {
+                    content += `<div class="section-header">ENCHANTMENTS:</div>`;
+                    for (const enchant in item.enchantments) {
+                        content += `<div class="enchant">✦ ${enchant} ${item.enchantments[enchant]}</div>`;
+                    }
+                }
+
+                // Effects
+                const effects = ['SPEED', 'JUMP', 'GLOWING'].filter(effect => item[effect.toLowerCase()]);
+                if (effects.length > 0) {
+                    effects.forEach(effect => {
+                        const level = item[effect.toLowerCase()] || 'I';
+                        content += `<div class="effects">⚡ ${effect} / ${level}</div>`;
+                    });
+                }
+
+                // Elements
+                const elements = [
+                    { name: 'WIND', value: item.wind },
+                    { name: 'ICE', value: item.ice },
+                    { name: 'LIGHT', value: item.light }
+                ].filter(elem => elem.value);
+
+                if (elements.length > 0) {
+                    elements.forEach(elem => {
+                        content += `<div class="element ${elem.name.toLowerCase()}">☯ ${elem.name} [${elem.value}]</div>`;
+                    });
+                }
+
+                // Not Bound Message
+                content += `<div class="not-bound">KHÔNG BỊ RÀNG BUỘC</div>`;
+
+                // NBT Tags
+                if (item.nbt) {
+                    content += `<div class="nbt">NBT: ${item.nbt} tag(s)</div>`;
                 }
 
                 content += `</div><br>`;
@@ -202,7 +316,7 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
-        const scaleFactor = (Number(percentInput) / 100) + 1;
+        const baseScaleFactor = (Number(percentInput) / 100);
         const scaleAmount = Number(amountInput);
         const text = editor.document.getText(editor.selection);
 
@@ -215,17 +329,16 @@ export function activate(context: vscode.ExtensionContext) {
             const newYamlData: Record<string, any> = {};
             for (const key in yamlData) {
                 if (yamlData[key]?.base) {
-                    const base = yamlData[key].base;
-                    let newItemKey = key;
-
                     for (let i = 1; i <= scaleAmount; i++) {
-                        newItemKey = `${key}_${i + 1}`;
+                        const newItemKey = `${key}_${i + 1}`;
                         newYamlData[newItemKey] = JSON.parse(JSON.stringify(yamlData[key]));
-
                         const newItem = newYamlData[newItemKey].base;
+                        const currentScaleFactor = 1 + (baseScaleFactor * i);
+
                         ['attack-damage', 'attack-speed', 'defense', 'health'].forEach(stat => {
                             if (newItem[stat] !== undefined) {
-                                newItem[stat] = (parseFloat(newItem[stat]) * scaleFactor).toFixed(2);
+                                const baseValue = parseFloat(yamlData[key].base[stat]);
+                                newItem[stat] = (baseValue * currentScaleFactor).toFixed(2);
                             }
                         });
 
