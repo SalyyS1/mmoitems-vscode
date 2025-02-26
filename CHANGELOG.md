@@ -1,7 +1,42 @@
 
 
-```md
+
 # 📜 MMOItems Config Helper - Changelog
+
+---
+
+
+## 🆕 Version 1.0.6 - (2025-02-26)
+### 🚀 Improvements & Fixes
+- **Scale Item Enhancements**:
+  - Now supports **custom scaling percentages** for each stat.
+  - **Retains original item** and creates scaled versions instead of modifying the base item.
+  - Improved **leveling logic**, ensuring correct item progression.
+  - Default **name formatting** now adds `%name% &8[&eLv.%lv%&8]` if no format is specified.
+- **Enhanced HexColor & RGB Support**:
+  - Full **Minecraft color code support** (`&x&F&1&F&6&9&C`, `&#084CFB`, `<gradient:#084CFB:#ADF3FD>`, etc.).
+  - Now **supports mixing multiple color formats in a single line**.
+  - Improved compatibility with MMOItems plugin.
+- **Better Auto-Completion**:
+  - **Enchantments Auto-Suggest**: Only triggers when inside `enchantments` section.
+  - **Ability Auto-Suggest**: Activates when inside an `ability` section.
+  - **Stat Auto-Suggest**: No longer appears when suggesting enchantments or abilities.
+- **General Fixes**:
+  - Fixed **formatting errors** in YAML output.
+  - Fixed issue with **nested ability scaling**.
+  - **Improved preview UI** for better readability.
+
+
+
+---
+
+
+---
+
+
+## 🆕 Version 1.0.4 - (2025-02-25)
+### 🚀 Improvements & Fixes
+- **Optimaze**: Reduce 80mb -> ~2mb.
 
 
 ---
@@ -10,7 +45,6 @@
 ## 🆕 Version 1.0.3 - (2025-02-25)
 ### 🚀 Improvements & Fixes
 - **Optimaze**: Reduce 80mb -> ~2mb.
-
 
 
 ---
@@ -53,9 +87,8 @@
 4️⃣ Click **Update** if available 🎉
 
 Alternatively, run the command:
-```sh
+
 ext update salyyy.mmoitems-config-helper
-```
+
 
 For feedback or issues, join our **[Discord Community](https://discord.gg/pbkAuDsAuj)** 🚀
-```
