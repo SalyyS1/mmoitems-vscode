@@ -2,6 +2,7 @@
 # 🛠️ MMOItems Config Helper for VS Code
 
 🔥 Quickly configure **MMOItems YAML** with **auto-completion, stat suggestions, and enchantment hints**.
+
 🔥 Developed by **Salyyy - Founder of StellaStudio**
 [💬 Join Discord](https://discord.gg/pbkAuDsAuj) | [📜 More Info](https://guns.lol/salyyyy)
 
@@ -28,8 +29,11 @@
 
 ## 📌 How to Use
 1️⃣ Open a **MMOItems YAML file** in VS Code
+
 2️⃣ Run a command using **`Ctrl+Shift+P`**
+
 3️⃣ Choose the desired feature
+
 4️⃣ Enjoy **auto-completion and live preview!** 🎉
 
 ---
