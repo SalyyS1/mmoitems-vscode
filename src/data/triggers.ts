@@ -1,0 +1,9 @@
+// Skill triggers for `mode:`, from MythicLib 1.7.1. Internal triggers are left out.
+export const TRIGGERS: readonly string[] = [
+    'RIGHT_CLICK', 'LEFT_CLICK', 'SHIFT_RIGHT_CLICK', 'SHIFT_LEFT_CLICK',
+    'ATTACK', 'KILL_ENTITY', 'KILL_PLAYER', 'DAMAGED', 'DAMAGED_BY_ENTITY', 'DEATH',
+    'SHOOT_BOW', 'ARROW_TICK', 'ARROW_HIT', 'ARROW_LAND',
+    'SHOOT_TRIDENT', 'TRIDENT_TICK', 'TRIDENT_HIT', 'TRIDENT_LAND',
+    'PLACE_BLOCK', 'BREAK_BLOCK', 'DROP_ITEM', 'SHIFT_DROP_ITEM', 'SWAP_ITEMS', 'SHIFT_SWAP_ITEMS',
+    'EQUIP_ARMOR', 'UNEQUIP_ARMOR', 'LOGIN', 'SNEAK', 'TELEPORT', 'TIMER',
+];

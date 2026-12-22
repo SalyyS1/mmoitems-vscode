@@ -2,61 +2,56 @@
   "name": "mmoitems-config-helper",
   "displayName": "MMOItems Config",
   "publisher": "salyyy",
-  "version": "1.1.1",
-  "description": "Seamlessly configure MMOItems with intelligent auto-completion, real-time stat and enchantment suggestions, and an interactive item simulator.🚀.",
+  "license": "MIT",
+  "version": "1.2.0",
+  "description": "Completion, item preview and bulk stat editing for MMOItems YAML files.",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Other"
   ],
-  "main": "./dist/extension.js",
-  "activationEvents": [
-    "onLanguage:languageId"
+  "keywords": [
+    "minecraft",
+    "mmoitems",
+    "mythiclib",
+    "yaml"
   ],
   "icon": "icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SalyyS1/mmoitems-vscode"
+    "url": "https://github.com/SalyyS1/mmoitems-vscode.git"
   },
-  "homepage": "https://marketplace.visualstudio.com/publishers/salyyy",
+  "homepage": "https://github.com/SalyyS1/mmoitems-vscode#readme",
   "bugs": {
     "url": "https://github.com/SalyyS1/mmoitems-vscode/issues"
   },
-
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onLanguage:yaml"
+  ],
   "contributes": {
-    "languages": [
-      {
-        "id": "yaml",
-        "extensions": [
-          ".yml",
-          ".yaml"
-        ],
-        "aliases": [
-          "YAML"
-        ]
-      }
-    ],
     "commands": [
       {
-        "command": "mmoitems.scaleItem",
-        "title": "🔄 LevelUp MMOItem",
+        "command": "mmoitems.preview",
+        "title": "Preview Items",
         "category": "MMOItems"
       },
       {
-        "command": "mmoitems.preview",
-        "title": "🖼️ MMOItems Simulator",
+        "command": "mmoitems.scaleItem",
+        "title": "Create Higher Levels of Item",
+        "category": "MMOItems"
+      },
+      {
+        "command": "mmoitems.bulkModify",
+        "title": "Modify Stats",
         "category": "MMOItems"
       },
       {
         "command": "mmoitems.randomItem",
-        "title": "🎲 Random Item",
-        "category": "MMOItems"
-      },
-
-      {
-        "command": "mmoitems.bulkModify",
-        "title": "🛠️ Modify Item",
+        "title": "Insert Random Item",
         "category": "MMOItems"
       }
     ],
@@ -65,22 +60,22 @@
         {
           "command": "mmoitems.preview",
           "when": "resourceLangId == yaml",
-          "group": "navigation"
+          "group": "mmoitems@1"
         },
         {
           "command": "mmoitems.scaleItem",
           "when": "resourceLangId == yaml",
-          "group": "navigation"
-        },
-        {
-          "command": "mmoitems.randomItem",
-          "when": "resourceLangId == yaml",
-          "group": "navigation"
+          "group": "mmoitems@2"
         },
         {
           "command": "mmoitems.bulkModify",
           "when": "resourceLangId == yaml",
-          "group": "navigation"
+          "group": "mmoitems@3"
+        },
+        {
+          "command": "mmoitems.randomItem",
+          "when": "resourceLangId == yaml",
+          "group": "mmoitems@4"
         }
       ]
     },
@@ -96,37 +91,31 @@
         "when": "editorTextFocus && resourceLangId == yaml"
       },
       {
-        "command": "mmoitems.randomItem",
-        "key": "alt+r",
-        "when": "editorTextFocus && resourceLangId == yaml"
-      },
-
-      {
         "command": "mmoitems.bulkModify",
         "key": "alt+b",
+        "when": "editorTextFocus && resourceLangId == yaml"
+      },
+      {
+        "command": "mmoitems.randomItem",
+        "key": "alt+r",
         "when": "editorTextFocus && resourceLangId == yaml"
       }
     ]
   },
   "scripts": {
-    "compile": "webpack",
-    "watch": "webpack --watch",
-    "package": "vsce package"
-  },
-  "dependencies": {
-    "js-yaml": "^4.1.0"
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node16 --external:vscode --outfile=dist/extension.cjs",
+    "watch": "npm run build -- --sourcemap --watch",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run check && npm run build -- --minify"
   },
   "devDependencies": {
-    "@types/assert": "^1.5.11",
-    "@types/js-yaml": "^4.0.9",
-    "@types/mocha": "^10.0.10",
-    "@types/vscode": "^1.75.0",
-    "assert": "^2.1.0",
-    "mocha": "^11.1.0",
-    "ts-loader": "^9.5.2",
-    "typescript": "^4.9.5",
-    "vsce": "^2.13.0",
-    "webpack": "^5.98.0",
-    "webpack-cli": "^6.0.1"
+    "@types/node": "^22.20.8",
+    "@types/vscode": "~1.75.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "yaml": "^2.9.1"
   }
 }

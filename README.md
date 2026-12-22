@@ -1,71 +1,59 @@
+# MMOItems Config
 
-# 🛠️ MMOItems Config Helper for VS Code
+A VS Code extension for editing [MMOItems](https://docs.phoenixdevt.fr/mmoitems/) item files. It completes stat names and values, previews items, and changes many stats at once.
 
-🔥 Quickly configure **MMOItems YAML** with **auto-completion, stat suggestions, and enchantment hints**.
+Install it from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=salyyy.mmoitems-config-helper), or run `ext install salyyy.mmoitems-config-helper` from Quick Open (`Ctrl+P`).
 
-🔥 Developed by **Salyyy - Founder of StellaStudio**
-[💬 Join Discord](https://discord.gg/pbkAuDsAuj) | [📜 More Info](https://guns.lol/salyyyy)
+## Commands
 
----
+Commands are in the Command Palette and in the right-click menu of YAML files.
 
-## 🎯 Key Features
-✅ **MMOItems stat suggestions** for **Weapons, Armor, Consumables, RPG Items**
+| Command | Shortcut | What it does |
+| --- | --- | --- |
+| Preview Items | `Alt+P` | Shows the items in the file as tooltips. Updates while you type. |
+| Create Higher Levels of Item | `Alt+S` | Copies the item under the cursor as `_LV2`, `_LV3` and so on, raising its stats each level. |
+| Modify Stats | `Alt+B` | Applies `+10`, `-5%`, `*1.2` or `/2` to the selected stats. With no selection, it changes the whole item. |
+| Insert Random Item | `Alt+R` | Adds a random item to the end of the file, as a starting point. |
 
-✅ **Generate random items** with tier, enchantments, and abilities
+Editing commands change only the numbers and names they need to. Comments and formatting stay as they were.
 
-✅ **Preview items** with Minecraft-style tooltips
+For stats written as `base`, `scale` and `spread`, only `base` changes.
 
-✅ **Scale items** by level, increasing stats accordingly
+## Completion
 
-✅ **Auto-complete enchantments and abilities** from MMOItems
+Suggestions depend on where you are inside an item's `base:` section:
 
-✅ **Proper YAML formatting** with no errors
+- stat names
+- values for `material`, `tier` and `dye-color`
+- enchantments under `enchants`
+- skills under `ability`, with their parameters and trigger
 
----
+`dye-color` also gets a color picker, and stat names that MMOItems knows are highlighted.
 
-## 🎮 Shortcuts & Commands
-| Command | Description |
-|------|------|
-| `Alt+R` → `MMOItems: Generate Random Item` | 🎲 Create a new item |
-| `Alt+P` → `MMOItems: Preview Item` | 🖼️ Open item simulator |
-| `Alt+S` → `MMOItems: Scale Item` | 🔄 Scale item by level *(Select the item first!)* |
-| `Alt+B` → `MMOItems: Batch Modify Stats` | 🔧 Modify multiple item stats at once *(Selection required!)* |
+The lists come from MMOItems 6.10.1, MythicLib 1.7.1 and Minecraft 1.21.11. Custom stats, tiers and skills from your server are not suggested.
 
----
+## Preview limits
 
-## 📌 How to Use
-1️⃣ Open a **MMOItems YAML file** in VS Code
+The preview is an approximation. It does not read your `lore-format.yml` or `stats.yml`, so the layout will differ from the game. Item icons are loaded from minecraft.wiki.
 
-2️⃣ Run a command using **`Ctrl+Shift+P`**
+## Development
 
-3️⃣ Choose the desired feature
+You need Node.js 22.18 or newer.
 
-4️⃣ Enjoy **auto-completion and live preview!** 🎉
+```sh
+npm install
+npm test
+npm run check     # type-check
+npm run build     # bundle to dist/
+npm run package   # build the .vsix
+```
 
----
+## Support
 
-## 🛠️ Installation
-1️⃣ Open **Visual Studio Code**
+Report bugs in [GitHub issues](https://github.com/SalyyS1/mmoitems-vscode/issues) or ask on [Discord](https://discord.gg/pbkAuDsAuj).
 
-2️⃣ Go to **Extensions (`Ctrl+Shift+X`)**
+Donations: PayPal `1tranducnhan.2021@gmail.com`, MB Bank `010507150607`.
 
-3️⃣ Search for **`MMOItems Config Helper`**
+## License
 
-4️⃣ Click **Install** and enjoy 🎉
-
-Or install via command:
-
-``ext install salyyy.mmoitems-config-helper``
-
-
----
-
-## 💰 Support / Donate
-If you find this extension useful, consider supporting me:
-- **PayPal:** 1tranducnhan.2021@gmail.com
-- **Mbbank:** 010507150607
-
----
-
-### 🚀 Stay Updated
-Follow updates and discussions on [**Discord**](https://discord.gg/pbkAuDsAuj).
+[MIT](LICENSE)
