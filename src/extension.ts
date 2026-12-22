@@ -1,74 +1,34 @@
 import * as vscode from 'vscode';
-import { registerPreviewCommand } from './preview';
-import { registerRandomItemCommand } from './randomitem';
-import { registerScaleItemCommand } from './scaleItem';
-import { registerSyntaxHighlight } from './theme';
-import { registerCompletionProviders, dyeColorProvider, dyeColorPresentationProvider } from './completion';
-import { registerBulkModifyCommand } from './modifier';
+import { modifyStatsCommand, randomItemCommand, scaleItemCommand } from './commands.ts';
+import { completionProvider } from './completion.ts';
+import { dyeColorProvider } from './dye-colors.ts';
+import { showPreview, updatePreview } from './preview-panel.ts';
+import { legend, statHighlighter } from './stat-highlighting.ts';
 
-import * as yaml from 'js-yaml';
-
-//  **Kích hoạt Extension**
-
-export function activate(context: vscode.ExtensionContext) {
-    registerPreviewCommand(context);
-
-
-    registerCompletionProviders(context);
-
-
-    registerRandomItemCommand(context);
-
-
-    registerScaleItemCommand(context);
-
-
-    registerSyntaxHighlight(context);
-
-    console.log("✅ MMOItems Config Helper activated!");
-    context.subscriptions.forEach((sub, index) => {
-        if ((sub as any)._command === "mmoitems.bulkModify") {
-            context.subscriptions.splice(index, 1);
-        }
-    });
-
-    // 🛠 **Đăng ký tính năng Bulk Modifier**
-    registerBulkModifyCommand(context);
-
-
-    const editor = vscode.window.activeTextEditor;
-    if (!editor) {
-        vscode.window.showErrorMessage("❌ No active text editor.");
-        return;
-    }
-
-    let items: Record<string, any> = {};
-    try {
-        const text = editor.document.getText();
-        items = yaml.load(text) as Record<string, any>;
-    } catch (error) {
-        vscode.window.showErrorMessage(`❌ YAML error: ${error}`);
-        return;
-    }
-
-
-
-
-
-    // 🌈 Đăng ký hỗ trợ màu cho `dye-color:`
-    context.subscriptions.push(dyeColorProvider);
-    context.subscriptions.push(dyeColorPresentationProvider);
-
-    // 🔄 **Cập nhật bảng màu khi file thay đổi**
-    vscode.workspace.onDidChangeTextDocument((event) => {
-        if (event.document.languageId === "yaml") {
-            vscode.commands.executeCommand("editor.action.documentColorProvider.refresh");
-        }
-    });
+export function activate(context: vscode.ExtensionContext): void {
+    const yaml = { language: 'yaml' };
+    context.subscriptions.push(
+        command('mmoitems.preview', editor => showPreview(editor.document)),
+        command('mmoitems.scaleItem', scaleItemCommand),
+        command('mmoitems.bulkModify', modifyStatsCommand),
+        command('mmoitems.randomItem', randomItemCommand),
+        vscode.languages.registerCompletionItemProvider(yaml, completionProvider, ' '),
+        vscode.languages.registerColorProvider(yaml, dyeColorProvider),
+        vscode.languages.registerDocumentSemanticTokensProvider(yaml, statHighlighter, legend),
+        vscode.workspace.onDidChangeTextDocument(updatePreview),
+    );
 }
 
-
-//  **Tắt Extension**
-export function deactivate() {
-    console.log("❌ MMOItems Config Helper deactivated.");
+function command(id: string, run: (editor: vscode.TextEditor) => void | Promise<void>): vscode.Disposable {
+    return vscode.commands.registerCommand(id, async () => {
+        const editor = vscode.window.activeTextEditor;
+        try {
+            if (!editor) {
+                throw new Error('Open an MMOItems YAML file first.');
+            }
+            await run(editor);
+        } catch (error) {
+            vscode.window.showErrorMessage(`MMOItems: ${error instanceof Error ? error.message : error}`);
+        }
+    });
 }
