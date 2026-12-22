@@ -2,6 +2,7 @@
   "name": "mmoitems-config-helper",
   "displayName": "MMOItems Config",
   "publisher": "salyyy",
+  "license": "MIT",
   "version": "1.2.0",
   "description": "Completion, item preview and bulk stat editing for MMOItems YAML files.",
   "engines": {

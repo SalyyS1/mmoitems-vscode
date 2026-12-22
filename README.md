@@ -53,3 +53,7 @@ npm run package   # build the .vsix
 Report bugs in [GitHub issues](https://github.com/SalyyS1/mmoitems-vscode/issues) or ask on [Discord](https://discord.gg/pbkAuDsAuj).
 
 Donations: PayPal `1tranducnhan.2021@gmail.com`, MB Bank `010507150607`.
+
+## License
+
+[MIT](LICENSE)
